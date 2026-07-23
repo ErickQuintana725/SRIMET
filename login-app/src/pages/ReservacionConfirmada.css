@@ -1,0 +1,228 @@
+/* =====================
+   RESERVACIÓN CONFIRMADA
+   ===================== */
+.rc {
+  flex: 1;
+  padding: 40px 24px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.rc__card {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rc__titulo {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+
+.rc__datos {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.rc__datos p {
+  margin: 0;
+}
+
+.rc__texto {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  margin: 0 0 12px;
+}
+
+.rc__folio {
+  font-size: 0.95rem;
+  color: var(--text-main, #1f2933);
+  margin: 0 0 10px;
+}
+
+.rc__aviso {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #e11d28;
+  margin: 0;
+}
+
+.rc__cancelada {
+  margin-top: 28px;
+  padding: 14px 18px;
+  max-width: 620px;
+  background: #fdecec;
+  border-left: 5px solid #e11d28;
+  border-radius: 6px;
+  color: #c1121f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rc__cancelada p {
+  margin: 0;
+}
+
+.rc__cancelada p + p {
+  margin-top: 6px;
+}
+
+.rc__error {
+  margin-top: 20px;
+  color: #c1121f;
+  background: #fdecec;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.rc__acciones {
+  margin-top: 96px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.rc__btn {
+  border: none;
+  border-radius: 6px;
+  padding: 14px 24px;
+  min-width: 150px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease;
+}
+
+.rc__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.rc__btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rc__btn--rojo {
+  background: #ff4b4b;
+  box-shadow: 0 3px 8px rgba(255, 75, 75, 0.25);
+}
+
+.rc__btn--rojo:hover:not(:disabled) {
+  background: #e43d3d;
+}
+
+.rc__btn--azul {
+  background: var(--imet-blue, #00549f);
+  box-shadow: 0 3px 8px rgba(0, 84, 159, 0.22);
+}
+
+.rc__btn--azul:hover:not(:disabled) {
+  background: var(--imet-blue-hover, #0067bd);
+}
+
+/* Modal */
+.rc__modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.rc__modal {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 22px 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.rc__modal-texto {
+  margin: 0 0 20px;
+  color: var(--text-main, #1f2933);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rc__modal-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rc__modal-btn {
+  border: none;
+  border-radius: 5px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rc__modal-btn--confirmar {
+  background: #ff4b4b;
+  color: #ffffff;
+}
+
+.rc__modal-btn--confirmar:hover:not(:disabled) {
+  background: #e43d3d;
+}
+
+.rc__modal-btn--cancelar {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.rc__modal-btn--cancelar:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.rc__modal-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 620px) {
+  .rc {
+    padding-top: 32px;
+  }
+
+  .rc__titulo {
+    font-size: 1.4rem;
+  }
+
+  .rc__acciones {
+    margin-top: 56px;
+    gap: 16px;
+  }
+
+  .rc__btn {
+    width: 100%;
+  }
+
+  .rc__modal-acciones {
+    flex-direction: column;
+  }
+}

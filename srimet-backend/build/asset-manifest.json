@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/static/css/main.dbf67097.css",
+    "main.js": "/static/js/main.aa2bbb8f.js",
+    "static/media/LogoUASLP.png": "/static/media/LogoUASLP.499a4e1590be30f21d02.png",
+    "index.html": "/index.html",
+    "main.dbf67097.css.map": "/static/css/main.dbf67097.css.map",
+    "main.aa2bbb8f.js.map": "/static/js/main.aa2bbb8f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.dbf67097.css",
+    "static/js/main.aa2bbb8f.js"
+  ]
+}

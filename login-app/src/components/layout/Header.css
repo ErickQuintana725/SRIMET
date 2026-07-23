@@ -1,0 +1,98 @@
+/* =====================
+   HEADER
+   ===================== */
+.header {
+  position: relative;
+  display: flex; 
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--imet-blue);
+  min-height: 118px;
+  padding: 22px 62px;
+  box-shadow: none;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background-color: var(--imet-cyan);
+}
+
+.header__logos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header__logo {
+  object-fit: contain;
+  display: block;
+}
+
+.header__logo--uaslp {
+  height: 72px;
+}
+
+.header__logo--imet {
+  height: 64px;
+}
+
+.header__divider {
+  width: 2px;
+  height: 70px;
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.header__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #ffffff;
+  text-align: right;
+  padding-bottom: 8px;
+}
+
+.header__title-code {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.header__title-desc {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0.96;
+}
+
+@media (max-width: 760px) {
+  .header {
+    min-height: 104px;
+    padding: 18px 24px;
+  }
+
+  .header__logo--uaslp {
+    height: 56px;
+  }
+
+  .header__logo--imet {
+    height: 50px;
+  }
+
+  .header__divider {
+    height: 52px;
+  }
+
+  .header__title-code {
+    font-size: 1.05rem;
+  }
+
+  .header__title-desc {
+    font-size: 0.72rem;
+  }
+}

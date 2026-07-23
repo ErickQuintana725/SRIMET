@@ -1,0 +1,251 @@
+.historial {
+  padding: 36px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.historial__header {
+  text-align: center;
+}
+
+.historial__title {
+  margin: 0;
+  color: var(--text-main, #1f2933);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.historial__subtitle {
+  max-width: 760px;
+  margin: 9px auto 0;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.historial__filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #d8e0e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 84, 159, 0.08);
+}
+
+.historial__field {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.historial__field--search {
+  flex: 1;
+  min-width: 260px;
+}
+
+.historial__field span {
+  color: #5f6b78;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.historial__field input,
+.historial__field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-main, #1f2933);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.historial__field input:focus,
+.historial__field select:focus {
+  border-color: var(--imet-blue, #00549f);
+  box-shadow: 0 0 0 3px rgba(0, 84, 159, 0.12);
+}
+
+.historial__counter {
+  margin-left: auto;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(0, 166, 214, 0.12);
+  color: var(--imet-blue, #00549f);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.historial__card {
+  background: #ffffff;
+  border: 1px solid #d8e0e8;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 84, 159, 0.08);
+}
+
+.historial__table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.historial__table {
+  width: 100%;
+  min-width: 1120px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.historial__table th {
+  padding: 11px 10px;
+  background: var(--imet-blue, #00549f);
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.historial__table th:first-child {
+  border-top-left-radius: 7px;
+}
+
+.historial__table th:last-child {
+  border-top-right-radius: 7px;
+  border-right: none;
+}
+
+.historial__table td {
+  padding: 11px 10px;
+  border-right: 1px solid #e3e8ee;
+  border-bottom: 1px solid #e3e8ee;
+  color: #27313c;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.historial__table td:first-child {
+  border-left: 1px solid #e3e8ee;
+}
+
+.historial__table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.historial__table tbody tr:hover {
+  background: #edf5fb;
+}
+
+.historial__date {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.historial__date small {
+  color: #6b7280;
+  font-size: 0.72rem;
+}
+
+.historial__schedule {
+  white-space: nowrap;
+}
+
+.historial__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.historial__status--reservada {
+  background: #fef3c7;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+.historial__status--concluida {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #1e40af;
+}
+
+.historial__status--cancelada {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.historial__key {
+  color: var(--imet-blue, #00549f);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.historial__empty-value {
+  color: #9ca3af;
+}
+
+.historial__message {
+  margin: 0;
+  padding: 18px;
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.historial__message--error {
+  border-left: 4px solid #e11d28;
+  border-radius: 6px;
+  background: #fdecec;
+  color: #c1121f;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .historial {
+    padding: 30px 18px 64px;
+  }
+
+  .historial__title {
+    font-size: 1.4rem;
+  }
+
+  .historial__filters {
+    align-items: stretch;
+  }
+
+  .historial__field,
+  .historial__field--search {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .historial__counter {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .historial__card {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,387 @@
+/* =====================
+   RESERVAR DETALLE
+   ===================== */
+.rd {
+  padding: 40px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.rd__titulo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.rd__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(360px, 1fr) minmax(360px, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.rd__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rd__subtitulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  margin: 0;
+}
+
+/* ── Calendario ── */
+.rd__calendar {
+  border: 1px solid #c9d2dc;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ffffff;
+  width: 220px;
+  box-shadow: 0 2px 8px rgba(0, 84, 159, 0.08);
+}
+
+.rd__cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.rd__cal-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--imet-blue, #00549f);
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.rd__cal-btn:hover:not(:disabled) {
+  background: rgba(0, 84, 159, 0.08);
+  border-color: rgba(0, 84, 159, 0.22);
+}
+
+.rd__cal-btn:disabled {
+  color: #b7c0ca;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.rd__cal-mes {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+}
+
+.rd__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.rd__cal-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.rd__cal-dia {
+  font-size: 0.78rem;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  color: var(--text-main, #1f2933);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  text-align: center;
+  padding: 0;
+}
+
+.rd__cal-dia:hover:not(:disabled) {
+  background: rgba(0, 84, 159, 0.1);
+  color: var(--imet-blue, #00549f);
+}
+
+.rd__cal-dia--vacio {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rd__cal-dia--pasado {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.rd__cal-dia--fuera-semestre {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.rd__cal-dia--domingo {
+  background: #374151;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 1;
+  text-decoration: none;
+}
+
+.rd__cal-dia--activo {
+  background: var(--imet-blue, #00549f) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(0, 166, 214, 0.22);
+}
+
+/* ── Horarios ── */
+.rd__horario-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rd__campo-hora {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rd__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  white-space: nowrap;
+}
+
+.rd__valor {
+  font-size: 0.88rem;
+  color: #374151;
+  background: #e8e8e8;
+  border-radius: 4px;
+  padding: 4px 11px;
+  min-width: 96px;
+}
+
+.rd__aviso,
+.rd__instruccion {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.rd__instruccion {
+  max-width: 440px;
+}
+
+.rd__horas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.rd__hora {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.rd__hora:hover:not(:disabled) {
+  filter: brightness(0.94);
+  transform: translateX(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.rd__hora--disponible {
+  background: #4caf50;
+  color: #ffffff;
+}
+
+.rd__hora--ocupada {
+  background: #d32f2f;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.rd__hora--terminada {
+  background: #3b82f6;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.rd__hora--seleccionada {
+  background: #ffc107;
+  color: #1f2933;
+}
+
+/* ── Formulario nombres ── */
+.rd__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rd__form-label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-main, #1f2933);
+  line-height: 1.3;
+}
+
+.rd__input {
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  color: var(--text-main, #1f2933);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rd__input:focus {
+  border-color: var(--imet-blue, #00549f);
+  box-shadow: 0 0 0 3px rgba(0, 84, 159, 0.12);
+}
+
+.rd__input--readonly {
+  background: #efefef;
+  color: #4b5563;
+  cursor: default;
+}
+
+/* ── Resumen ── */
+.rd__resumen {
+  background: #f0f3f6;
+  border-left: 4px solid var(--imet-cyan, #00a6d6);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--text-main, #1f2933);
+  line-height: 1.6;
+}
+
+.rd__resumen p {
+  margin: 0;
+}
+
+/* ── Botón confirmar ── */
+.rd__confirmar {
+  background: var(--imet-blue, #00549f);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: 0 3px 8px rgba(0, 84, 159, 0.22);
+}
+
+.rd__confirmar:hover:not(:disabled) {
+  background: var(--imet-blue-hover, #0067bd);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(0, 84, 159, 0.3);
+}
+
+.rd__confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Mensajes ── */
+.rd__mensaje {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.rd__mensaje--error {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.rd__mensaje--exito {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.rd__cal-dia--inhabil {
+  background: #fee2e2;
+  color: #991b1b;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.rd__cal-dia--fuera-periodo {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 980px) {
+  .rd__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rd__calendar,
+  .rd__horas,
+  .rd__instruccion {
+    max-width: 100%;
+  }
+
+  .rd__calendar {
+    width: 220px;
+  }
+}
+
+@media (max-width: 620px) {
+  .rd {
+    padding: 32px 20px 64px;
+  }
+
+  .rd__titulo {
+    font-size: 1.35rem;
+  }
+
+  .rd__campo-hora {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rd__confirmar {
+    align-self: stretch;
+  }
+}

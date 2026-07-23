@@ -1,0 +1,117 @@
+/* =====================
+   HOME
+   ===================== */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  flex: 1;
+  padding: 72px 24px 80px;
+  gap: 34px;
+}
+
+.home__question {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.home__actions {
+  display: flex;
+  gap: 38px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.home__btn {
+  background-color: var(--imet-blue);
+  color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 20px 34px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  cursor: pointer;
+  min-width: 184px;
+  min-height: 90px;
+  box-shadow: 0 3px 8px rgba(0, 84, 159, 0.22);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home__btn:hover {
+  background-color: var(--imet-blue-hover);
+  box-shadow: 0 5px 12px rgba(0, 84, 159, 0.3);
+}
+
+.home__btn:active {
+  background-color: var(--imet-blue-dark);
+}
+
+.home__notice {
+  width: 100%;
+  max-width: 760px;
+  padding: 13px 16px;
+  border-left: 4px solid #f59e0b;
+  border-radius: 7px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.home__logout {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  padding: 9px 17px;
+  border: 2px solid var(--imet-blue);
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--imet-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.home__logout:hover {
+  background-color: var(--imet-blue);
+  color: #ffffff;
+}
+
+.home__logout:active {
+  background-color: var(--imet-blue-dark);
+  border-color: var(--imet-blue-dark);
+}
+
+@media (max-width: 620px) {
+  .home {
+    padding-top: 74px;
+  }
+
+  .home__logout {
+    top: 14px;
+    right: 16px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+
+  .home__actions {
+    gap: 18px;
+  }
+
+  .home__btn {
+    min-width: 220px;
+  }
+}

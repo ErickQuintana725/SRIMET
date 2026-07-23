@@ -1,0 +1,314 @@
+.admin-bar {
+  height: 40px;
+  background: var(--imet-cyan, #00a6d6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.admin-bar__button {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 5px;
+  transition:
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.admin-bar__button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.admin-bar__button:active {
+  transform: scale(0.94);
+}
+
+.admin-bar__button:focus-visible,
+.admin-menu__close:focus-visible,
+.admin-menu__item:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.74);
+  outline-offset: 2px;
+}
+
+.admin-bar__section {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =====================
+   FONDO OSCURO
+   ===================== */
+
+.admin-menu__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-start;
+  background: rgba(15, 23, 42, 0.34);
+  animation:
+    admin-overlay-in
+    220ms
+    ease-out
+    both;
+}
+
+.admin-menu__overlay--closing {
+  animation:
+    admin-overlay-out
+    320ms
+    ease-in
+    both;
+}
+
+/* =====================
+   PANEL LATERAL
+   ===================== */
+
+.admin-menu {
+  width: 310px;
+  max-width: 88vw;
+  min-height: 100vh;
+  padding: 20px 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--imet-cyan, #00a6d6);
+  color: #ffffff;
+  opacity: 1;
+
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.22);
+
+  animation:
+    admin-menu-slide-in
+    280ms
+    ease-out
+    both;
+
+  will-change: transform;
+}
+
+.admin-menu--closing {
+  animation:
+    admin-menu-slide-out
+    240ms
+    ease-in
+    both;
+}
+
+.admin-menu__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 4px 12px;
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.28);
+}
+
+.admin-menu__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.admin-menu__close {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 7px;
+  transition:
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.admin-menu__close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* =====================
+   OPCIONES
+   ===================== */
+
+.admin-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-menu__item {
+  width: 100%;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns:
+    30px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.admin-menu__item:hover {
+  background: rgba(255, 255, 255, 0.23);
+  transform: translateX(4px);
+}
+
+.admin-menu__item--active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.46);
+  box-shadow:
+    inset 4px 0 0 #ffffff;
+}
+
+.admin-menu__icon {
+  width: 27px;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-menu__icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.admin-menu__label {
+  min-width: 0;
+}
+
+.admin-menu__footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.admin-menu__logout {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.admin-menu__logout:hover {
+  background: rgba(255, 255, 255, 0.23);
+}
+
+/* =====================
+   ANIMACIONES
+   ===================== */
+
+@keyframes admin-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes admin-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes admin-menu-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes admin-menu-slide-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+
+@media (max-width: 620px) {
+  .admin-bar {
+    padding: 0 8px;
+    gap: 7px;
+  }
+
+  .admin-bar__section {
+    font-size: 0.78rem;
+  }
+
+  .admin-menu {
+    width: 290px;
+    padding: 18px 14px;
+  }
+}
+
+/* Reduce el movimiento cuando el usuario
+   lo solicita en su sistema operativo. */
+@media (prefers-reduced-motion: reduce) {
+  .admin-menu__overlay,
+  .admin-menu__overlay--closing,
+  .admin-menu,
+  .admin-menu--closing {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+
+  .admin-bar__button,
+  .admin-menu__close,
+  .admin-menu__item {
+    transition: none;
+  }
+}
